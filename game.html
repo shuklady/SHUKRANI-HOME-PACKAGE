@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MovieHub Gaming Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080817;
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: #111126;
+    padding: 20px;
+    border-bottom: 2px solid #00e5ff;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    color: #00e5ff;
+    text-shadow: 0 0 15px #00e5ff;
+}
+
+header p {
+    color: #aaa;
+    margin-top: 8px;
+}
+
+/* MAIN */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h2 {
+    font-size: 32px;
+    color: #d946ef;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #aaa;
+}
+
+/* GAME CARDS */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.game-card {
+    background: #15152d;
+    border: 1px solid #5134a5;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+    border-color: #00e5ff;
+    box-shadow: 0 0 20px #5134a5;
+}
+
+.game-image {
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 85px;
+    background: linear-gradient(135deg, #30105d, #075985);
+}
+
+.game-info {
+    padding: 22px;
+}
+
+.game-info h3 {
+    color: #00e5ff;
+    margin-bottom: 12px;
+}
+
+.game-info p {
+    color: #aaa;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.play-game {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(45deg, #9333ea, #ec4899);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.play-game:hover {
+    background: linear-gradient(45deg, #06b6d4, #9333ea);
+}
+
+/* GAME SCREEN */
+.game-screen {
+    display: none;
+    background: linear-gradient(135deg, #17132e, #082b42);
+    border: 2px solid #00e5ff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+.game-screen.show {
+    display: block;
+}
+
+.game-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.game-top h2 {
+    color: #00e5ff;
+}
+
+#closeGame {
+    padding: 10px 16px;
+    background: #ec4899;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.game-area {
+    text-align: center;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: auto;
+    border: 2px solid #00e5ff;
+    border-radius: 10px;
+    background: #050510;
+    touch-action: none;
+}
+
+#gameMessage {
+    margin: 20px;
+    color: #00ffcc;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#startGame {
+    background: linear-gradient(45deg, #06b6d4, #9333ea);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 35px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* CONTROLS */
+.game-controls {
+    margin-top: 20px;
+}
+
+.game-controls button {
+    width: 60px;
+    height: 48px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #9333ea, #06b6d4);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.game-controls button:active {
+    background: #ec4899;
+    transform: scale(.9);
+}
+
+.game-screen.target-mode .game-controls {
+    display: none;
+}
+
+/* FOOTER */
+footer {
+    background: #111126;
+    border-top: 1px solid #5134a5;
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+    margin-top: 50px;
+}
+
+footer span {
+    color: #00e5ff;
+}
+
+@media(max-width: 650px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h2 {
+        font-size: 25px;
+    }
+
+    .game-screen {
+        padding: 12px;
+    }
+
+    .game-top h2 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 MOVIEHUB GAMING</h1>
+    <p>Play. Enjoy. Challenge Yourself.</p>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h2>Gaming Zone</h2>
+        <p>Choose your favourite game and start playing!</p>
+    </div>
+
+    <!-- GAME CARDS -->
+    <div class="games-grid">
+
+        <div class="game-card">
+            <div class="game-image">🏎️</div>
+
+            <div class="game-info">
+                <h3>Car Racing</h3>
+                <p>Avoid other cars and collect points!</p>
+
+                <button class="play-game" data-game="car">
+                    Play Car Game
+                </button>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image">🎯</div>
+
+            <div class="game-info">
+                <h3>Target Challenge</h3>
+                <p>Test your accuracy by hitting moving targets!</p>
+
+                <button class="play-game" data-game="sniper">
+                    Play Target Game
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GAME PLAYER -->
+    <section class="game-screen" id="gameScreen">
+
+        <div class="game-top">
+            <h2 id="gameTitle">Game Player</h2>
+            <button id="closeGame">✕ Close</button>
+        </div>
+
+        <div class="game-area">
+
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+            <div class="game-controls">
+                <button id="left">⬅</button>
+                <button id="right">➡</button>
+            </div>
+
+            <p id="gameMessage">Press Start to play!</p>
+
+            <button id="startGame">START GAME</button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 <span>MovieHub Gaming</span>. All Rights Reserved.</p>
+</footer>
+
+<script>
+"use strict";
+
+// GET HTML ELEMENTS
+const gameScreen = document.getElementById("gameScreen");
+const gameTitle = document.getElementById("gameTitle");
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const startButton = document.getElementById("startGame");
+const closeButton = document.getElementById("closeGame");
+const gameMessage = document.getElementById("gameMessage");
+
+const W = 400;
+const H = 400;
+
+let selectedGame = "";
+let gameRunning = false;
+let gameInterval = null;
+let score = 0;
+let frameCount = 0;
+
+let car = {
+    x: 180,
+    y: 320,
+    width: 40,
+    height: 60
+};
+
+let obstacles = [];
+
+let target = {
+    x: 200,
+    y: 200,
+    speedX: 2,
+    speedY: 2
+};
+
+let targetTime = 30;
+
+// ============================
+// OPEN GAMES
+// ============================
+
+document.querySelectorAll(".play-game").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        stopGame();
+
+        selectedGame = button.dataset.game;
+
+        gameScreen.classList.add("show");
+
+        gameScreen.classList.toggle(
+            "target-mode",
+            selectedGame === "sniper"
+        );
+
+        score = 0;
+        frameCount = 0;
+        obstacles = [];
+
+        if (selectedGame === "car") {
+            gameTitle.textContent = "🏎️ Car Racing";
+            gameMessage.textContent = "Avoid traffic and survive!";
+        }
+
+        if (selectedGame === "sniper") {
+            gameTitle.textContent = "🎯 Target Challenge";
+            gameMessage.textContent = "Hit the moving targets!";
+        }
+
+        drawGame();
+
+        gameScreen.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+// ============================
+// DRAW GAME
+// ============================
+
+function drawGame() {
+
+    if (selectedGame === "car") {
+        drawCarGame();
+    }
+
+    if (selectedGame === "sniper") {
+        drawTargetGame();
+    }
+
+}
+
+// ============================
+// CAR GAME
+// ============================
+
+function drawCarGame() {
+
+    // Grass
+    ctx.fillStyle = "#064e3b";
+    ctx.fillRect(0, 0, W, H);
+
+    // Road
+    ctx.fillStyle = "#30303b";
+    ctx.fillRect(70, 0, 260, H);
+
+    // Road borders
+    ctx.fillStyle = "#00e5ff";
+    ctx.fillRect(70, 0, 4, H);
+    ctx.fillRect(326, 0, 4, H);
+
+    // Road markings
+    ctx.fillStyle = "#ffffff";
+
+    for (let y = -80; y < H; y += 80) {
+        const position = (y + frameCount * 5) % 480;
+        ctx.fillRect(197, position, 6, 40);
+    }
+
+    // Other cars
+    obstacles.forEach(obstacle => {
+
+        ctx.fillStyle = "#f43f5e";
+        ctx.fillRect(obstacle.x, obstacle.y, 40, 60);
+
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(obstacle.x + 7, obstacle.y + 10, 26, 18);
+
+        ctx.fillStyle = "#000";
+        ctx.fillRect(obstacle.x - 3, obstacle.y + 10, 5, 14);
+        ctx.fillRect(obstacle.x + 38, obstacle.y + 10, 5, 14);
+        ctx.fillRect(obstacle.x - 3, obstacle.y + 40, 5, 14);
+        ctx.fillRect(obstacle.x + 38, obstacle.y + 40, 5, 14);
+
+    });
+
+    // Player car
+    ctx.fillStyle = "#06b6d4";
+    ctx.fillRect(car.x, car.y, 40, 60);
+
+    // Car window
+    ctx.fillStyle = "#172554";
+    ctx.fillRect(car.x + 7, car.y + 12, 26, 18);
+
+    // Lights
+    ctx.fillStyle = "#fef08a";
+    ctx.fillRect(car.x + 4, car.y + 3, 9, 5);
+    ctx.fillRect(car.x + 27, car.y + 3, 9, 5);
+
+    // Score
+    ctx.fillStyle = "white";
+    ctx.font = "bold 18px Arial";
+    ctx.fillText("Score: " + score, 12, 25);
+
+}
+
+// Start car game
+function startCarGame() {
+
+    stopGame();
+
+    car.x = 180;
+    obstacles = [];
+    score = 0;
+    frameCount = 0;
+
+    gameRunning = true;
+
+    gameInterval = setInterval(() => {
+
+        if (!gameRunning) return;
+
+        frameCount++;
+
+        // Move traffic
+        obstacles.forEach(obstacle => {
+            obstacle.y += 5;
+        });
+
+        obstacles = obstacles.filter(
+            obstacle => obstacle.y < H
+        );
+
+        // Generate traffic
+        if (frameCount % 45 === 0) {
+
+            const lanes = [95, 180, 265];
+
+            const lane = lanes[
+                Math.floor(Math.random() * lanes.length)
+            ];
+
+            obstacles.push({
+                x: lane,
+                y: -65
+            });
+
+        }
+
+        // Collision detection
+        for (const obstacle of obstacles) {
+
+            const collision =
+                car.x < obstacle.x + 40 &&
+                car.x + 40 > obstacle.x &&
+                car.y < obstacle.y + 60 &&
+                car.y + 60 > obstacle.y;
+
+            if (collision) {
+                endCarGame();
+                return;
+            }
+
+        }
+
+        if (frameCount % 10 === 0) {
+            score++;
+        }
+
+        gameMessage.textContent = "🏁 Score: " + score;
+
+        drawCarGame();
+
+    }, 50);
+
+}
+
+// Move car
+function moveCar(direction) {
+
+    if (!gameRunning || selectedGame !== "car") return;
+
+    if (direction === "LEFT") {
+        car.x -= 25;
+    }
+
+    if (direction === "RIGHT") {
+        car.x += 25;
+    }
+
+    car.x = Math.max(80, Math.min(280, car.x));
+
+    drawCarGame();
+
+}
+
+function endCarGame() {
+
+    stopGame();
+
+    gameMessage.textContent =
+        "🏁 GAME OVER! Final score: " + score;
+
+}
+
+// ============================
+// TARGET GAME
+// ============================
+
+function createTarget() {
+
+    target = {
+        x: 40 + Math.random() * 320,
+        y: 60 + Math.random() * 280,
+        speedX: (Math.random() > .5 ? 1 : -1) * 2,
+        speedY: (Math.random() > .5 ? 1 : -1) * 2
+    };
+
+}
+
+function drawTargetGame() {
+
+    ctx.fillStyle = "#071b16";
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    ctx.strokeStyle = "rgba(0,229,255,.15)";
+
+    for (let i = 0; i <= W; i += 40) {
+
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, H);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(W, i);
+        ctx.stroke();
+
+    }
+
+    // Target
+    ctx.beginPath();
+    ctx.arc(target.x, target.y, 25, 0, Math.PI * 2);
+    ctx.fillStyle = "#ec4899";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(target.x, target.y, 16, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(target.x, target.y, 7, 0, Math.PI * 2);
+    ctx.fillStyle = "#06b6d4";
+    ctx.fill();
+
+    // Score
+    ctx.fillStyle = "#00ffcc";
+    ctx.font = "bold 18px Arial";
+    ctx.fillText("Score: " + score, 12, 25);
+
+}
+
+// Start target game
+function startTargetGame() {
+
+    stopGame();
+
+    score = 0;
+    targetTime = 30;
+    frameCount = 0;
+
+    createTarget();
+
+    gameRunning = true;
+
+    gameInterval = setInterval(() => {
+
+        if (!gameRunning) return;
+
+        frameCount++;
+
+        target.x += target.speedX;
+        target.y += target.speedY;
+
+        if (target.x < 25 || target.x > W - 25) {
+            target.speedX *= -1;
+        }
+
+        if (target.y < 50 || target.y > H - 25) {
+            target.speedY *= -1;
+        }
+
+        if (frameCount % 20 === 0) {
+            targetTime--;
+        }
+
+        gameMessage.textContent =
+            "⏱ Time: " + targetTime +
+            " | Score: " + score;
+
+        drawTargetGame();
+
+        if (targetTime <= 0) {
+            stopGame();
+
+            gameMessage.textContent =
+                "⏰ TIME UP! Final score: " + score;
+        }
+
+    }, 50);
+
+}
+
+// Click moving target
+canvas.addEventListener("pointerdown", event => {
+
+    if (!gameRunning || selectedGame !== "sniper") return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) * W / rect.width;
+    const y = (event.clientY - rect.top) * H / rect.height;
+
+    const distance = Math.hypot(
+        x - target.x,
+        y - target.y
+    );
+
+    if (distance <= 25) {
+
+        score += 10;
+
+        createTarget();
+
+        gameMessage.textContent =
+            "🎯 Great! Score: " + score;
+
+        drawTargetGame();
+
+    }
+
+});
+
+// ============================
+// BUTTONS AND KEYBOARD
+// ============================
+
+startButton.addEventListener("click", () => {
+
+    if (selectedGame === "car") {
+        startCarGame();
+    }
+
+    if (selectedGame === "sniper") {
+        startTargetGame();
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (!gameRunning || selectedGame !== "car") return;
+
+    if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+        event.preventDefault();
+        moveCar("LEFT");
+    }
+
+    if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+        event.preventDefault();
+        moveCar("RIGHT");
+    }
+
+});
+
+document.getElementById("left").addEventListener("click", () => {
+    moveCar("LEFT");
+});
+
+document.getElementById("right").addEventListener("click", () => {
+    moveCar("RIGHT");
+});
+
+// Stop game
+function stopGame() {
+
+    gameRunning = false;
+
+    if (gameInterval !== null) {
+        clearInterval(gameInterval);
+        gameInterval = null;
+    }
+
+}
+
+// Close game
+closeButton.addEventListener("click", () => {
+
+    stopGame();
+
+    gameScreen.classList.remove("show");
+
+    selectedGame = "";
+
+});
+
+</script>
+
+</body>
+</html>

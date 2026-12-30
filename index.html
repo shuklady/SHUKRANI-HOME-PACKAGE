@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Movies</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Movie<span>Hub</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#movies">Movies</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+            <a href="#movies" class="nav-button">Explore Movies</a>
+        </nav>
+    </header>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="subtitle">WELCOME TO MOVIEHUB</p>
+            <h1>Discover Your Next <span>Favourite Movie</span></h1>
+            <p>
+                Explore amazing movies, discover new stories
+                and find your next favourite film.
+            </p>
+            <a href="#movies" class="main-button">Explore Now</a>
+        </div>
+    </section>
+    <section class="movies-section" id="movies">
+
+        <div class="section-heading">
+            <div>
+                <p class="subtitle">OUR COLLECTION</p>
+                <h2>Popular Movies</h2>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search your favourite movie..."
+            >
+        </div>
+        <div class="categories" id="categories">
+            <button class="category active" data-category="All">All</button>
+            <button class="category" data-category="Action">Action</button>
+            <button class="category" data-category="Adventure">Adventure</button>
+            <button class="category" data-category="Drama">Drama</button>
+            <button class="category" data-category="Sci-Fi">Sci-Fi</button>
+            <button class="category" data-category="Comedy">Comedy</button>
+        </div>
+
+
+        <div class="movie-grid" id="movieGrid"></div>
+
+        <p id="noResults" class="no-results" hidden>
+            No movies found. Try another search.
+        </p>
+
+    </section>
+
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <button class="close-button" id="closeModal">&times;</button>
+            <img id="modalImage" src="" alt="Movie poster">
+            <div class="modal-info">
+                <h2 id="modalTitle"></h2>
+                <p id="modalCategory"></p>
+                <p id="modalRating"></p>
+                <p id="modalDescription"></p>
+                <button class="main-button" id="favoriteButton">
+                    Add to Favourites
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section class="about-section" id="about">
+        <h2>About MovieHub</h2>
+        <p>
+            MovieHub is a movie discovery website designed to help
+            movie lovers explore films, discover new stories and
+            find entertainment.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>Movie<span>Hub</span></h2>
+        <p>Discover. Explore. Enjoy.</p>
+        <p>&copy; 2026 MovieHub. All rights reserved.</p>
+        <P>CREATED BY SHUKLADY</P>
+        <p>contact:07222189776</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
